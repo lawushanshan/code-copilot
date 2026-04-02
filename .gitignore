@@ -1,0 +1,25 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# gh CLI install artifacts
+gh.zip
+gh_cli/
+
+# Claude Code local state
+.claude/

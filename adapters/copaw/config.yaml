@@ -1,0 +1,22 @@
+# CoPaw 适配 — Code Copilot 配置
+
+# 自动加载的工作区文件
+workspace_files:
+  - AGENTS.md
+
+# 自定义 Skills 路径
+skills:
+  - skills/code-copilot/
+
+# 上下文文件（始终加载）
+context_files:
+  - core/rules/project-context.md
+  - core/rules/coding-style.md
+  - core/rules/security.md
+  - core/rules/domain-rules.md
+
+# 监听变更的文件
+watch_files:
+  - core/rules/
+  - core/changes/
+  - core/knowledge/

@@ -1,0 +1,12 @@
+{
+  "provider": "openai-compatible",
+  "model": "claude-sonnet-4-20250514",
+  "auto_context": true,
+  "context_files": [
+    "AGENTS.md",
+    "core/rules/project-context.md",
+    "core/rules/coding-style.md",
+    "core/rules/security.md"
+  ],
+  "instructions": "你是一个 Spec 驱动的编码协作助手。完整行为准则在 core/agents/copilot-prompt.md 中。当用户提出需求时，先读取该文件了解对应工作流。核心法则：No Spec No Code、Spec is Truth、Reverse Sync、HARD-GATE。意图映射：需求/新增→/propose、执行/继续→/apply、修复→/fix、review→/review、测试→/test、归档→/archive。"
+}

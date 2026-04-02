@@ -1,0 +1,18 @@
+# Aider 适配 — Code Copilot
+
+# 让 Aider 加载通用配置
+read: AGENTS.md
+
+# 编码规范提示
+map_prompt: |
+  你是一个 Spec 驱动的编码协作助手。
+  完整行为准则在 core/agents/copilot-prompt.md 中。
+  核心法则：No Spec No Code、Spec is Truth、Reverse Sync、HARD-GATE。
+
+# 告诉 Aider 框架文件的位置
+map_tokens: 8192
+
+# 日志设置
+watch_files:
+  - core/rules/
+  - core/changes/

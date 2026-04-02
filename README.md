@@ -9,6 +9,25 @@
 > 跨平台 AI 编码协作框架，基于 Spec 驱动的渐进式编码方法论。
 > 支持 Claude Code、Cursor、Cline、Windsurf、OpenClaw、CoPaw、OpenCode、Aider 等工具。
 
+### 一键安装
+
+在你的项目根目录执行一条命令即可：
+
+```bash
+# Node.js 用户（推荐）
+npx code-copilot init              # 默认安装 Claude Code 适配
+npx code-copilot init cursor       # 安装 Cursor 适配
+npx code-copilot init openclaw     # 安装 OpenClaw 适配
+npx code-copilot init all          # 安装所有平台适配
+```
+
+```bash
+# Mac / Linux 用户（无需 Node.js）
+curl -fsSL https://raw.githubusercontent.com/lawushanshan/code-copilot/main/install.sh | bash -s -- claude
+```
+
+可选平台：`claude`、`openclaw`、`copaw`、`cursor`、`cline`、`windsurf`、`opencode`、`aider`、`all`
+
 ### 核心理念
 
 在让 AI 写代码之前，先用结构化文档（Spec）把"要做什么、怎么做、有什么约束"说清楚，然后 AI 围绕这份文档编码。
@@ -57,64 +76,16 @@
 
 ### 快速开始
 
-#### 1. 复制到项目
-
-将整个目录复制到你的项目根目录：
+推荐使用一键安装（见上方），也可以手动复制：
 
 ```bash
-cp -r code_copilot/ /path/to/your/project/
+git clone https://github.com/lawushanshan/code-copilot.git
+# 然后将 AGENTS.md、core/ 和对应平台的适配文件复制到你的项目中
 ```
 
-#### 2. 按平台安装适配器
+### 初始化
 
-**Claude Code（推荐，完整功能）**
-
-```bash
-cp code_copilot/AGENTS.md /path/to/your/project/
-cp -r code_copilot/adapters/claude-code/.claude /path/to/your/project/
-cp -r code_copilot/core /path/to/your/project/
-```
-
-安装后可使用 7 个斜杠命令：`/init`、`/propose`、`/apply`、`/fix`、`/review`、`/test`、`/archive`
-
-**OpenClaw（原生支持 AGENTS.md）**
-
-```bash
-cp code_copilot/AGENTS.md /path/to/your/project/
-cp code_copilot/adapters/openclaw/SOUL.md /path/to/your/project/
-cp code_copilot/adapters/openclaw/IDENTITY.md /path/to/your/project/
-cp -r code_copilot/core /path/to/your/project/
-```
-
-用自然语言触发工作流（如"帮我提案一个需求：xxx"）。
-
-**CoPaw**
-
-```bash
-cp code_copilot/AGENTS.md /path/to/your/project/
-cp -r code_copilot/adapters/copaw/skills /path/to/your/project/
-cp code_copilot/adapters/copaw/config.yaml /path/to/your/project/
-cp -r code_copilot/core /path/to/your/project/
-```
-
-用自然语言触发工作流（如"帮我提案一个需求：xxx"、"执行编码"、"review 一下"）。
-
-**Cursor / Cline / Windsurf / OpenCode / Aider**
-
-```bash
-cp code_copilot/AGENTS.md /path/to/your/project/
-cp code_copilot/adapters/<platform>/.<platform>rules /path/to/your/project/
-cp -r code_copilot/core /path/to/your/project/
-```
-
-各平台适配文件：
-- Cursor → `.cursorrules`
-- Cline → `.clinerules`
-- Windsurf → `.windsurfrules`
-- OpenCode → `opencode.json`
-- Aider → `.aider.conf.yml`
-
-#### 3. 初始化
+安装完成后，让 AI 分析你的项目并填充工程上下文：
 
 ```
 /init
@@ -213,62 +184,37 @@ Before letting AI write code, use structured documentation (Spec) to clarify *wh
     └── aider/                         #   Aider (.aider.conf.yml)
 ```
 
+### One-Line Install
+
+Run one command in your project root:
+
+```bash
+# Node.js users (recommended)
+npx code-copilot init              # Claude Code (default)
+npx code-copilot init cursor       # Cursor
+npx code-copilot init openclaw     # OpenClaw
+npx code-copilot init all          # All adapters
+```
+
+```bash
+# Mac / Linux users (no Node.js required)
+curl -fsSL https://raw.githubusercontent.com/lawushanshan/code-copilot/main/install.sh | bash -s -- claude
+```
+
+Available platforms: `claude`, `openclaw`, `copaw`, `cursor`, `cline`, `windsurf`, `opencode`, `aider`, `all`
+
 ### Quick Start
 
-#### 1. Copy to Your Project
+One-line install is recommended (see above). You can also install manually:
 
 ```bash
-cp -r code_copilot/ /path/to/your/project/
+git clone https://github.com/lawushanshan/code-copilot.git
+# Then copy AGENTS.md, core/, and your platform's adapter files into your project
 ```
 
-#### 2. Install Platform Adapter
+### Initialize
 
-**Claude Code (Recommended, full features)**
-
-```bash
-cp code_copilot/AGENTS.md /path/to/your/project/
-cp -r code_copilot/adapters/claude-code/.claude /path/to/your/project/
-cp -r code_copilot/core /path/to/your/project/
-```
-
-7 slash commands available: `/init`, `/propose`, `/apply`, `/fix`, `/review`, `/test`, `/archive`
-
-**OpenClaw (Native AGENTS.md support)**
-
-```bash
-cp code_copilot/AGENTS.md /path/to/your/project/
-cp code_copilot/adapters/openclaw/SOUL.md /path/to/your/project/
-cp code_copilot/adapters/openclaw/IDENTITY.md /path/to/your/project/
-cp -r code_copilot/core /path/to/your/project/
-```
-
-Trigger workflows with natural language (e.g., "help me propose a requirement: xxx").
-
-**CoPaw**
-
-```bash
-cp code_copilot/AGENTS.md /path/to/your/project/
-cp -r code_copilot/adapters/copaw/skills /path/to/your/project/
-cp code_copilot/adapters/copaw/config.yaml /path/to/your/project/
-cp -r code_copilot/core /path/to/your/project/
-```
-
-**Cursor / Cline / Windsurf / OpenCode / Aider**
-
-```bash
-cp code_copilot/AGENTS.md /path/to/your/project/
-cp code_copilot/adapters/<platform>/.<platform>rules /path/to/your/project/
-cp -r code_copilot/core /path/to/your/project/
-```
-
-Adapter files per platform:
-- Cursor → `.cursorrules`
-- Cline → `.clinerules`
-- Windsurf → `.windsurfrules`
-- OpenCode → `opencode.json`
-- Aider → `.aider.conf.yml`
-
-#### 3. Initialize
+After installation, let AI analyze your project and fill the engineering context:
 
 ```
 /init

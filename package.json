@@ -1,0 +1,28 @@
+{
+  "name": "code-copilot",
+  "version": "1.0.0",
+  "description": "Progressive Spec Coding Framework — cross-platform AI coding collaboration",
+  "bin": {
+    "code-copilot": "bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "AGENTS.md",
+    "core/",
+    "adapters/"
+  ],
+  "keywords": [
+    "ai-coding",
+    "spec-driven",
+    "claude-code",
+    "cursor",
+    "cline",
+    "coding-framework",
+    "progressive-spec"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lawushanshan/code-copilot.git"
+  }
+}
